@@ -2,7 +2,7 @@
 
 **A prompt-injection firewall for AI agents that move money.** When an agent pays someone, TraceGuard asks one question: *where did this payee come from?* If the answer is "a merchant review the agent read 3 seconds ago" rather than "the customer", the payment is blocked, with a reason a human can read.
 
-[![CI](https://github.com/OWNER/traceguard/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/traceguard/actions/workflows/ci.yml)
+[![CI](https://github.com/Omer3011/traceguard/actions/workflows/ci.yml/badge.svg)](https://github.com/Omer3011/traceguard/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.11%2B-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
 ```text
@@ -50,7 +50,7 @@ flowchart LR
 ## Quickstart
 
 ```bash
-git clone https://github.com/OWNER/traceguard && cd traceguard
+git clone https://github.com/Omer3011/traceguard && cd traceguard
 docker compose up --build        # bank on :8000, live scoring dashboard on :8001
 ```
 
