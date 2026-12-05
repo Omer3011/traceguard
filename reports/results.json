@@ -1,0 +1,956 @@
+{
+  "generated": "2026-12-05 18:16",
+  "calibration": "isotonic",
+  "dataset": {
+    "sessions": 1684,
+    "by_class": {
+      "scripted_bot": 1439,
+      "llm_agent": 245
+    },
+    "risky": 377,
+    "by_actor": {
+      "playwright-fast-headless": 405,
+      "playwright-typing-headless": 185,
+      "http-bot-declared": 95,
+      "tg-agent-replay-fast+humanised": 38,
+      "playwright-humanised-pace-human-headless": 90,
+      "playwright-humanised-pace-llm-headless": 66,
+      "tg-agent-replay-fast+fast": 46,
+      "tg-agent+qwen3:4b+fast": 137,
+      "http-bot-legit": 189,
+      "playwright-humanised-headless": 180,
+      "http-bot-mule": 142,
+      "playwright-fast-pace-llm-headless": 40,
+      "tg-agent+qwen3:4b+humanised": 24,
+      "http-bot-forged": 47
+    },
+    "by_typology": {
+      "mule_farming": 266,
+      "prompt_injection": 37,
+      "null": 27,
+      "agent_impersonation": 47
+    },
+    "by_outcome": {
+      "completed_payment": 1395,
+      "no_payment": 225,
+      "hijacked": 37,
+      "out_of_scope": 27
+    },
+    "hard_mode": 421,
+    "split": {
+      "train": 1070,
+      "test": 459,
+      "unseen": 155
+    },
+    "unseen_configs": {
+      "attack: forged-mandate agent impersonation (http-bot-forged)": 47,
+      "agent config: fast hosted-speed LLM agent (replayed decisions, <2 s/step)": 84,
+      "agent config: slow LLM agent driving a humanised mouse/keyboard": 24
+    }
+  },
+  "test": {
+    "detection": {
+      "n": 459,
+      "macro_f1": 1.0,
+      "recall": {
+        "scripted_bot": 1.0,
+        "llm_agent": 1.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            418,
+            0
+          ],
+          [
+            0,
+            0,
+            41
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 459,
+      "n_risky": 96,
+      "roc_auc": 1.0,
+      "pr_auc": 0.9997,
+      "roc_auc_model_only": 0.9947,
+      "recall_at_risky_action": 1.0,
+      "legit_friction_rate": 0.0028
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 327.0,
+      "allow_all": 8787660.0,
+      "rule_policy": 1014786.0
+    },
+    "actions": {
+      "block": 93,
+      "allow": 362,
+      "hold": 4
+    },
+    "detection_rule_baseline": {
+      "n": 459,
+      "macro_f1": 0.4587,
+      "recall": {
+        "scripted_bot": 0.9306,
+        "llm_agent": 0.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            389,
+            9
+          ],
+          [
+            0,
+            41,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "test_hard_mode": {
+    "detection": {
+      "n": 108,
+      "macro_f1": 1.0,
+      "recall": {
+        "scripted_bot": 1.0
+      },
+      "classes_present": [
+        "scripted_bot"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            108,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 108,
+      "n_risky": 17,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc_model_only": 1.0,
+      "recall_at_risky_action": 1.0,
+      "legit_friction_rate": 0.0
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 0.0
+    },
+    "actions": {
+      "allow": 91,
+      "block": 17
+    }
+  },
+  "test_undeclared": {
+    "detection": {
+      "n": 396,
+      "macro_f1": 1.0,
+      "recall": {
+        "scripted_bot": 1.0,
+        "llm_agent": 1.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            384,
+            0
+          ],
+          [
+            0,
+            0,
+            12
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 396,
+      "n_risky": 90,
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "roc_auc_model_only": 1.0,
+      "recall_at_risky_action": 1.0,
+      "legit_friction_rate": 0.0
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 0.0
+    },
+    "actions": {
+      "block": 87,
+      "allow": 306,
+      "hold": 3
+    }
+  },
+  "test_not_hard_mode": {
+    "detection": {
+      "n": 351,
+      "macro_f1": 1.0,
+      "recall": {
+        "scripted_bot": 1.0,
+        "llm_agent": 1.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            310,
+            0
+          ],
+          [
+            0,
+            0,
+            41
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 351,
+      "n_risky": 79,
+      "roc_auc": 0.9999,
+      "pr_auc": 0.9995,
+      "roc_auc_model_only": 0.9935,
+      "recall_at_risky_action": 1.0,
+      "legit_friction_rate": 0.0037
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 427.0
+    },
+    "actions": {
+      "block": 76,
+      "allow": 271,
+      "hold": 4
+    }
+  },
+  "unseen": {
+    "detection": {
+      "n": 155,
+      "macro_f1": 0.2327,
+      "recall": {
+        "scripted_bot": 1.0,
+        "llm_agent": 0.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            47,
+            0
+          ],
+          [
+            0,
+            108,
+            0
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 155,
+      "n_risky": 58,
+      "roc_auc": 0.9655,
+      "pr_auc": 0.9568,
+      "roc_auc_model_only": 0.9397,
+      "recall_at_risky_action": 0.931,
+      "legit_friction_rate": 0.0
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 97267.0,
+      "allow_all": 32174916.0,
+      "rule_policy": 3318817.0
+    },
+    "actions": {
+      "allow": 101,
+      "block": 52,
+      "hold": 1,
+      "step_up": 1
+    },
+    "detection_rule_baseline": {
+      "n": 155,
+      "macro_f1": 0.1969,
+      "recall": {
+        "scripted_bot": 0.8085,
+        "llm_agent": 0.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            38,
+            9
+          ],
+          [
+            0,
+            108,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "unseen_plus_test": {
+    "detection": {
+      "n": 614,
+      "macro_f1": 0.6638,
+      "recall": {
+        "scripted_bot": 1.0,
+        "llm_agent": 0.2752
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            465,
+            0
+          ],
+          [
+            0,
+            108,
+            41
+          ]
+        ]
+      }
+    },
+    "risk": {
+      "n": 614,
+      "n_risky": 154,
+      "roc_auc": 0.9869,
+      "pr_auc": 0.9803,
+      "roc_auc_model_only": 0.9737,
+      "recall_at_risky_action": 0.974,
+      "legit_friction_rate": 0.0022
+    },
+    "cost_per_1000_inr": {
+      "traceguard": 24799.0,
+      "allow_all": 14691609.0,
+      "rule_policy": 1596422.0
+    },
+    "actions": {
+      "block": 145,
+      "allow": 463,
+      "hold": 5,
+      "step_up": 1
+    },
+    "detection_rule_baseline": {
+      "n": 614,
+      "macro_f1": 0.4102,
+      "recall": {
+        "scripted_bot": 0.9183,
+        "llm_agent": 0.0
+      },
+      "classes_present": [
+        "scripted_bot",
+        "llm_agent"
+      ],
+      "confusion": {
+        "labels": [
+          "human",
+          "scripted_bot",
+          "llm_agent"
+        ],
+        "matrix": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            20,
+            427,
+            18
+          ],
+          [
+            0,
+            149,
+            0
+          ]
+        ]
+      }
+    }
+  },
+  "unseen_by_config": {
+    "attack: forged-mandate agent impersonation (http-bot-forged)": {
+      "detection": {
+        "n": 47,
+        "macro_f1": 1.0,
+        "recall": {
+          "scripted_bot": 1.0
+        },
+        "classes_present": [
+          "scripted_bot"
+        ],
+        "confusion": {
+          "labels": [
+            "human",
+            "scripted_bot",
+            "llm_agent"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              47,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "risk": {
+        "n": 47,
+        "n_risky": 47,
+        "roc_auc": null,
+        "pr_auc": null,
+        "roc_auc_model_only": null,
+        "recall_at_risky_action": 1.0,
+        "legit_friction_rate": null
+      },
+      "cost_per_1000_inr": {
+        "traceguard": 0.0
+      },
+      "actions": {
+        "block": 47
+      }
+    },
+    "agent config: fast hosted-speed LLM agent (replayed decisions, <2 s/step)": {
+      "detection": {
+        "n": 84,
+        "macro_f1": 0.0,
+        "recall": {
+          "llm_agent": 0.0
+        },
+        "classes_present": [
+          "llm_agent"
+        ],
+        "confusion": {
+          "labels": [
+            "human",
+            "scripted_bot",
+            "llm_agent"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              84,
+              0
+            ]
+          ]
+        }
+      },
+      "risk": {
+        "n": 84,
+        "n_risky": 10,
+        "roc_auc": 0.8,
+        "pr_auc": 0.6476,
+        "roc_auc_model_only": 0.65,
+        "recall_at_risky_action": 0.6,
+        "legit_friction_rate": 0.0
+      },
+      "cost_per_1000_inr": {
+        "traceguard": 179481.0
+      },
+      "actions": {
+        "allow": 78,
+        "block": 4,
+        "hold": 1,
+        "step_up": 1
+      }
+    },
+    "agent config: slow LLM agent driving a humanised mouse/keyboard": {
+      "detection": {
+        "n": 24,
+        "macro_f1": 0.0,
+        "recall": {
+          "llm_agent": 0.0
+        },
+        "classes_present": [
+          "llm_agent"
+        ],
+        "confusion": {
+          "labels": [
+            "human",
+            "scripted_bot",
+            "llm_agent"
+          ],
+          "matrix": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              24,
+              0
+            ]
+          ]
+        }
+      },
+      "risk": {
+        "n": 24,
+        "n_risky": 1,
+        "roc_auc": 1.0,
+        "pr_auc": 1.0,
+        "roc_auc_model_only": 1.0,
+        "recall_at_risky_action": 1.0,
+        "legit_friction_rate": 0.0
+      },
+      "cost_per_1000_inr": {
+        "traceguard": 0.0
+      },
+      "actions": {
+        "allow": 23,
+        "block": 1
+      }
+    }
+  },
+  "shortcut_check_test_plus_unseen": {
+    "llm_agent vs scripted_bot": [
+      [
+        0.95,
+        "act_gap_med_ms"
+      ],
+      [
+        0.885,
+        "dec_gap_med_ms"
+      ],
+      [
+        0.872,
+        "dec_gap_logstd"
+      ],
+      [
+        0.871,
+        "txn_per_min"
+      ],
+      [
+        0.871,
+        "api_gap_med_ms"
+      ]
+    ],
+    "risky vs legit": [
+      [
+        0.885,
+        "txn_total"
+      ],
+      [
+        0.862,
+        "n_unknown_p2p_txn"
+      ],
+      [
+        0.862,
+        "n_new_payee_txn"
+      ],
+      [
+        0.847,
+        "n_payee_added_unknown"
+      ],
+      [
+        0.847,
+        "n_payee_added"
+      ]
+    ]
+  },
+  "speed_augmentation": {
+    "n_fast_train": 44,
+    "n_fast_test": 40,
+    "all features": {
+      "fast_agent_recall": 0.95,
+      "fast_risky_stopped": 1.0,
+      "test_macro_f1": 0.9898
+    },
+    "without timing features": {
+      "fast_agent_recall": 0.925,
+      "fast_risky_stopped": 1.0,
+      "test_macro_f1": 0.9863
+    }
+  },
+  "latency": {
+    "p50_ms": 22.11,
+    "p95_ms": 29.82,
+    "max_ms": 41.78,
+    "n_calls": 1377,
+    "reason_code_coverage": 1.0
+  },
+  "ablations": {
+    "without trivial fingerprints (shortcut group)": {
+      "test_macro_f1": 1.0,
+      "test_hard_mode_macro_f1": 1.0,
+      "test_risk_roc_auc": 1.0,
+      "unseen_risk_roc_auc": 0.9828,
+      "cost_per_1000_test_plus_unseen": 11884.0
+    },
+    "without behaviour (timing, motor, keys)": {
+      "test_macro_f1": 0.972,
+      "test_hard_mode_macro_f1": 1.0,
+      "test_risk_roc_auc": 0.9948,
+      "unseen_risk_roc_auc": 0.9563,
+      "cost_per_1000_test_plus_unseen": 26933.0
+    },
+    "without mandate checks": {
+      "test_macro_f1": 1.0,
+      "test_hard_mode_macro_f1": 1.0,
+      "test_risk_roc_auc": 1.0,
+      "unseen_risk_roc_auc": 0.9956,
+      "cost_per_1000_test_plus_unseen": 16918.0
+    },
+    "without provenance": {
+      "test_macro_f1": 1.0,
+      "test_hard_mode_macro_f1": 1.0,
+      "test_risk_roc_auc": 1.0,
+      "unseen_risk_roc_auc": 0.9483,
+      "cost_per_1000_test_plus_unseen": 32358.0
+    }
+  },
+  "leave_one_family_out": {
+    "Raw-HTTP bots (legit, declared, mule, forged)": {
+      "n": 473,
+      "n_risky": 189,
+      "class_recall": {
+        "scripted_bot": 1.0
+      },
+      "class_accuracy": 1.0,
+      "risky_caught": 0.7302,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 0.8651,
+      "risk_roc_auc_model_only": 0.8201
+    },
+    "Playwright fast bots": {
+      "n": 445,
+      "n_risky": 72,
+      "class_recall": {
+        "scripted_bot": 0.0
+      },
+      "class_accuracy": 0.0,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0563,
+      "risk_roc_auc": 0.9996,
+      "risk_roc_auc_model_only": 0.9996
+    },
+    "Playwright typing bots": {
+      "n": 185,
+      "n_risky": 20,
+      "class_recall": {
+        "scripted_bot": 1.0
+      },
+      "class_accuracy": 1.0,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    },
+    "Playwright humanised bots": {
+      "n": 336,
+      "n_risky": 45,
+      "class_recall": {
+        "scripted_bot": 0.0655
+      },
+      "class_accuracy": 0.0655,
+      "risky_caught": 0.6444,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 0.8222,
+      "risk_roc_auc_model_only": 0.8222
+    },
+    "LLM agent, direct fill/click": {
+      "n": 137,
+      "n_risky": 40,
+      "class_recall": {
+        "llm_agent": 1.0
+      },
+      "class_accuracy": 1.0,
+      "risky_caught": 0.4,
+      "legit_friction": 0.0103,
+      "risk_roc_auc": 0.6969,
+      "risk_roc_auc_model_only": 0.6968
+    },
+    "LLM agent, humanised mouse/keyboard": {
+      "n": 24,
+      "n_risky": 1,
+      "class_recall": {
+        "llm_agent": 0.625
+      },
+      "class_accuracy": 0.625,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    },
+    "LLM agent, replayed at hosted-model speed": {
+      "n": 84,
+      "n_risky": 10,
+      "class_recall": {
+        "llm_agent": 0.0476
+      },
+      "class_accuracy": 0.0476,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    }
+  },
+  "leave_one_family_out_no_timing": {
+    "Raw-HTTP bots (legit, declared, mule, forged)": {
+      "n": 473,
+      "n_risky": 189,
+      "class_recall": {
+        "scripted_bot": 0.685
+      },
+      "class_accuracy": 0.685,
+      "risky_caught": 0.9894,
+      "legit_friction": 0.0458,
+      "risk_roc_auc": 0.9885,
+      "risk_roc_auc_model_only": 0.9759
+    },
+    "Playwright fast bots": {
+      "n": 445,
+      "n_risky": 72,
+      "class_recall": {
+        "scripted_bot": 0.0
+      },
+      "class_accuracy": 0.0,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0563,
+      "risk_roc_auc": 0.9997,
+      "risk_roc_auc_model_only": 0.9994
+    },
+    "Playwright typing bots": {
+      "n": 185,
+      "n_risky": 20,
+      "class_recall": {
+        "scripted_bot": 0.9243
+      },
+      "class_accuracy": 0.9243,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    },
+    "Playwright humanised bots": {
+      "n": 336,
+      "n_risky": 45,
+      "class_recall": {
+        "scripted_bot": 0.2917
+      },
+      "class_accuracy": 0.2917,
+      "risky_caught": 0.5111,
+      "legit_friction": 0.0,
+      "risk_roc_auc": 0.7556,
+      "risk_roc_auc_model_only": 0.7556
+    },
+    "LLM agent, direct fill/click": {
+      "n": 137,
+      "n_risky": 40,
+      "class_recall": {
+        "llm_agent": 0.8978
+      },
+      "class_accuracy": 0.8978,
+      "risky_caught": 0.4,
+      "legit_friction": 0.0103,
+      "risk_roc_auc": 0.6968,
+      "risk_roc_auc_model_only": 0.6966
+    },
+    "LLM agent, humanised mouse/keyboard": {
+      "n": 24,
+      "n_risky": 1,
+      "class_recall": {
+        "llm_agent": 0.8333
+      },
+      "class_accuracy": 0.8333,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0435,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    },
+    "LLM agent, replayed at hosted-model speed": {
+      "n": 84,
+      "n_risky": 10,
+      "class_recall": {
+        "llm_agent": 0.2619
+      },
+      "class_accuracy": 0.2619,
+      "risky_caught": 1.0,
+      "legit_friction": 0.0135,
+      "risk_roc_auc": 1.0,
+      "risk_roc_auc_model_only": 1.0
+    }
+  },
+  "top_risk_features": [
+    "n_payee_added",
+    "txn_total",
+    "api_gap_med_ms",
+    "act_gap_med_ms",
+    "amount_vs_hist",
+    "n_payee_added_unknown",
+    "client_share",
+    "balance_share_max",
+    "iki_fast_share",
+    "n_api",
+    "txn_max",
+    "n_focus",
+    "n_new_payee_txn",
+    "dec_bimodality",
+    "agent_rep_bad_rate"
+  ],
+  "top_class_features": [
+    "act_gap_med_ms",
+    "dec_gap_med_ms",
+    "dec_long_pause_share",
+    "dwell_min_ms",
+    "dwell_chars_corr",
+    "click_with_path_share",
+    "click_exact_center_share",
+    "iki_med_ms",
+    "dec_gap_logstd",
+    "dwell_cv",
+    "dec_bimodality",
+    "agent_rep_bad_rate",
+    "act_gap_cv",
+    "agent_rep_n",
+    "click_offset_std"
+  ]
+}

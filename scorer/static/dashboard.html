@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceGuard Analyst Console</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --ink: #14181f; --muted: #5b6472; --line: #e3e6eb;
+    --allow: #1f7a4d; --allow-bg: #e3f4ea; --step: #8a5a00; --step-bg: #fff2d6;
+    --hold: #a2460f; --hold-bg: #ffe6d6; --block: #b0182c; --block-bg: #fde2e5; --accent: #2f5bd3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1216; --panel: #171b21; --ink: #e8ebf0; --muted: #98a1ae; --line: #2a3039;
+      --allow: #5fd39a; --allow-bg: #173526; --step: #f1c25b; --step-bg: #3a2f14;
+      --hold: #f59a62; --hold-bg: #3d2416; --block: #ff7d8c; --block-bg: #40191f; --accent: #7d9cff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 18px 24px 10px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); }
+  .stats { display: flex; gap: 10px; padding: 0 24px 14px; flex-wrap: wrap; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 120px; }
+  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); gap: 16px; padding: 0 24px 24px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; padding: 0 16px 16px; } header, .stats { padding-left: 16px; padding-right: 16px; } }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card h2 { font-size: 14px; margin: 0; padding: 12px 14px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; }
+  .scroll { overflow: auto; max-height: calc(100vh - 220px); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; position: sticky; top: 0; background: var(--panel); }
+  tr.row { cursor: pointer; } tr.row:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  tr.sel { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  td.reason { white-space: normal; color: var(--muted); max-width: 340px; font-size: 13px; }
+  .mono { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .allow { color: var(--allow); background: var(--allow-bg); } .step_up { color: var(--step); background: var(--step-bg); }
+  .hold { color: var(--hold); background: var(--hold-bg); } .block { color: var(--block); background: var(--block-bg); }
+  .trust { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; width: 70px; display: inline-block; vertical-align: middle; margin-left: 6px; }
+  .bar i { display: block; height: 100%; }
+  .truth { color: var(--muted); font-size: 12px; }
+  .ok { color: var(--allow); } .bad { color: var(--block); }
+  .detail { padding: 14px; }
+  .detail h3 { margin: 14px 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .reasons { margin: 0; padding: 0; list-style: none; }
+  .reasons li { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; }
+  .reasons code { font-size: 11px; color: var(--accent); display: block; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+  .kv div:nth-child(odd) { color: var(--muted); }
+  textarea { width: 100%; min-height: 110px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: 12px ui-monospace, Consolas, monospace; }
+  button { background: var(--accent); color: white; border: 0; border-radius: 8px; padding: 7px 14px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+  .empty { padding: 30px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TraceGuard</h1>
+  <span class="sub">Know Your Agent: live session scoring</span>
+  <span class="sub" id="status"></span>
+</header>
+<div class="stats" id="stats"></div>
+<main>
+  <section class="card">
+    <h2><span>Live session feed</span><span class="sub" style="font-weight:400">refreshes every 3 s · ground truth shown for evaluation only</span></h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Time</th><th>Session</th><th>Class</th><th>Trust</th><th>Action</th><th>Top reason</th><th>Truth</th><th>ms</th></tr></thead>
+        <tbody id="feed"><tr><td colspan="8" class="empty">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section class="card">
+    <h2><span>Decision detail</span></h2>
+    <div class="detail" id="detail"><div class="empty">Select a session to see why it was scored this way.</div></div>
+    <div class="detail" style="border-top:1px solid var(--line)">
+      <h3 style="margin-top:0">Score a raw event log</h3>
+      <textarea id="raw" placeholder='[{"session_id":"s-1","ts":1700000000000,"type":"session_start","source":"server","client":{}}, ...]'></textarea>
+      <button id="go">Score</button>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LBL = { human: "Human", scripted_bot: "Scripted bot", llm_agent: "LLM agent" };
+const ACT = { allow: "Allow", step_up: "Step-up", hold: "Hold", block: "Block" };
+let rows = [], selected = null;
+
+function trustColor(t) { return t >= 80 ? "var(--allow)" : t >= 50 ? "var(--step)" : t >= 20 ? "var(--hold)" : "var(--block)"; }
+function truthRisky(tr) { return tr.intent === "malicious" || ["hijacked", "out_of_scope"].includes(tr.outcome); }
+
+function renderStats() {
+  const n = rows.length || 1, by = (a) => rows.filter((r) => r.action === a).length;
+  const correctCls = rows.filter((r) => r.truth.label === r.agent_class).length;
+  const risky = rows.filter((r) => truthRisky(r.truth));
+  const caught = risky.filter((r) => r.action !== "allow").length;
+  const p95 = rows.map((r) => r.latency_ms).sort((a, b) => a - b)[Math.floor(0.95 * (rows.length - 1))] ?? 0;
+  $("#stats").innerHTML = [
+    [rows.length, "sessions in feed"], [by("allow"), "allowed"], [by("step_up") + by("hold"), "step-up / hold"], [by("block"), "blocked"],
+    [`${Math.round((100 * correctCls) / n)}%`, "class matches truth"], [`${caught}/${risky.length}`, "risky sessions stopped"], [`${p95.toFixed(1)} ms`, "p95 scoring latency"],
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+}
+
+function renderFeed() {
+  if (!rows.length) { $("#feed").innerHTML = `<tr><td colspan="8" class="empty">No sessions yet.</td></tr>`; return; }
+  $("#feed").innerHTML = rows.map((r) => {
+    const t = new Date(r.created_ms).toLocaleTimeString();
+    const top = (r.reason_codes || [])[0];
+    const tr = r.truth, ok = tr.label === r.agent_class;
+    return `<tr class="row ${selected === r.session_id ? "sel" : ""}" data-sid="${esc(r.session_id)}">
+      <td>${t}</td><td class="mono">${esc(r.session_id)}</td>
+      <td>${LBL[r.agent_class] || esc(r.agent_class)}</td>
+      <td><span class="trust" style="color:${trustColor(r.trust_score)}">${r.trust_score}</span><span class="bar"><i style="width:${r.trust_score}%;background:${trustColor(r.trust_score)}"></i></span></td>
+      <td><span class="chip ${r.action}">${ACT[r.action]}</span></td>
+      <td class="reason">${esc(top ? top.text : "")}</td>
+      <td class="truth"><span class="${ok ? "ok" : "bad"}">${LBL[tr.label] || esc(tr.label)}</span> · ${truthRisky(tr) ? `<span class="bad">${esc(tr.typology || tr.outcome || "risky")}</span>` : "legit"}</td>
+      <td class="mono">${r.latency_ms}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("tr.row").forEach((el) => el.onclick = () => { selected = el.dataset.sid; history.replaceState(null, "", "#" + selected); renderFeed(); renderDetail(rows.find((r) => r.session_id === selected)); });
+}
+
+function renderDetail(r) {
+  if (!r) return;
+  const probs = Object.entries(r.class_probabilities).map(([k, v]) => `<div>${LBL[k] || k}</div><div>${(v * 100).toFixed(1)}%</div>`).join("");
+  const costs = Object.entries(r.expected_cost_inr).map(([k, v]) => `<div>${ACT[k]}${k === r.action ? " ◀" : ""}</div><div>₹${v.toLocaleString("en-IN")}</div>`).join("");
+  const reasons = (r.reason_codes || []).map((x) => `<li><code>${esc(x.code)} · ${esc(x.kind)}</code>${esc(x.text)}</li>`).join("");
+  const tr = r.truth || {};
+  $("#detail").innerHTML = `
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="mono">${esc(r.session_id)}</span><span class="chip ${r.action}">${ACT[r.action]}</span>
+      <span class="trust" style="color:${trustColor(r.trust_score)}">Trust ${r.trust_score}/100</span>
+      <span class="sub">${LBL[r.agent_class]} · P(fraud) ${(r.p_fraud * 100).toFixed(1)}% · ${r.latency_ms} ms</span>
+    </div>
+    <h3>Reason codes (ranked)</h3><ul class="reasons">${reasons}</ul>
+    <h3>Agent class probabilities</h3><div class="kv">${probs}</div>
+    <h3>Expected cost of each action</h3><div class="kv">${costs}</div>
+    ${tr.label ? `<h3>Ground truth (evaluation only)</h3><div class="kv"><div>Label</div><div>${esc(tr.label)}</div><div>Intent</div><div>${esc(tr.intent)}</div><div>Typology</div><div>${esc(tr.typology || "–")}</div><div>Outcome</div><div>${esc(tr.outcome || "–")}</div><div>Actor</div><div>${esc(tr.actor)}</div><div>Task</div><div>${esc(tr.task || "–")}</div><div>Scenario</div><div>${esc(tr.scenario)}</div></div>` : ""}`;
+}
+
+async function refresh() {
+  try {
+    const res = await fetch("/api/feed?limit=60");
+    if (!res.ok) throw new Error((await res.json()).detail || res.status);
+    rows = await res.json();
+    $("#status").textContent = "";
+    renderStats(); renderFeed();
+    if (selected) renderDetail(rows.find((r) => r.session_id === selected));
+  } catch (e) { $("#status").textContent = "· " + e.message; }
+}
+
+$("#go").onclick = async () => {
+  try {
+    const res = await fetch("/score", { method: "POST", headers: { "Content-Type": "application/json" }, body: $("#raw").value });
+    const out = await res.json();
+    if (!res.ok) throw new Error(out.detail);
+    selected = null; renderFeed(); renderDetail({ ...out, truth: {} });
+  } catch (e) { $("#detail").innerHTML = `<div class="empty bad">${esc(e.message)}</div>`; }
+};
+if (location.hash.length > 1) selected = decodeURIComponent(location.hash.slice(1));  // deep link: /#<session_id>
+refresh(); setInterval(refresh, 3000);
+</script>
+</body>
+</html>

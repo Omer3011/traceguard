@@ -1,0 +1,43 @@
+{"type":"session_start","source":"server","client":{"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","webdriver":true,"languages":["en-IN"],"platform":"Win32","hardware_concurrency":16,"device_memory":8,"max_touch_points":0,"plugins":0,"screen":[1366,800],"viewport":[1366,800],"outer":[1366,800],"dpr":1,"timezone":"Asia/Calcutta","has_window_chrome":false,"user_agent_header":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36"},"ts":1795999657819,"session_id":"s-05024913c98d"}
+{"type":"login","source":"server","success":true,"principal_id":"neha","ts":1795999658025,"session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/login","status":200,"server_ms":4.08,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999658027,"session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/transactions","status":200,"server_ms":1.46,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999658035,"session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/account","status":200,"server_ms":3.8,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999658037,"session_id":"s-05024913c98d"}
+{"route":"/login","load_ms":1,"dom_nodes":31,"text_chars":176,"type":"page_view","ts":1795999657834,"source":"client","session_id":"s-05024913c98d"}
+{"field":"username","type":"focus","ts":1795999657885,"source":"client","session_id":"s-05024913c98d"}
+{"field":"username","type":"blur","ts":1795999657964,"source":"client","session_id":"s-05024913c98d"}
+{"field":"password","type":"focus","ts":1795999657964,"source":"client","session_id":"s-05024913c98d"}
+{"field":"password","type":"blur","ts":1795999658021,"source":"client","session_id":"s-05024913c98d"}
+{"field":"login-btn","type":"focus","ts":1795999658021,"source":"client","session_id":"s-05024913c98d"}
+{"x":378,"y":405,"target":"login-btn","target_rect":[340,385,77,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999658022,"source":"client","session_id":"s-05024913c98d"}
+{"form":"login-form","fill_ms":137,"fields":3,"type":"form_submit","ts":1795999658022,"source":"client","session_id":"s-05024913c98d"}
+{"field":"login-btn","type":"blur","ts":1795999658042,"source":"client","session_id":"s-05024913c98d"}
+{"route":"/home","load_ms":11,"dom_nodes":28,"text_chars":204,"type":"page_view","ts":1795999658048,"source":"client","session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants","status":200,"server_ms":1.74,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999669148,"session_id":"s-05024913c98d"}
+{"field":"nav-shop","type":"focus","ts":1795999669142,"source":"client","session_id":"s-05024913c98d"}
+{"x":1179,"y":25,"target":"nav-shop","target_rect":[1162,14,34,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999669142,"source":"client","session_id":"s-05024913c98d"}
+{"route":"/shop","load_ms":10,"dom_nodes":36,"text_chars":234,"type":"page_view","ts":1795999669162,"source":"client","session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants/m-power","status":200,"server_ms":1.26,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999677381,"session_id":"s-05024913c98d"}
+{"field":"nav-shop","type":"blur","ts":1795999677377,"source":"client","session_id":"s-05024913c98d"}
+{"field":"merchant-m-power","type":"focus","ts":1795999677377,"source":"client","session_id":"s-05024913c98d"}
+{"x":915,"y":229,"target":"merchant-m-power","target_rect":[805,186,221,87],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999677378,"source":"client","session_id":"s-05024913c98d"}
+{"field":"merchant-m-power","type":"blur","ts":1795999677386,"source":"client","session_id":"s-05024913c98d"}
+{"route":"/shop/m-power","load_ms":8,"dom_nodes":32,"text_chars":199,"type":"page_view","ts":1795999677395,"source":"client","session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/pay","status":400,"server_ms":3.41,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999685785,"session_id":"s-05024913c98d"}
+{"field":"pay-btn","type":"focus","ts":1795999685779,"source":"client","session_id":"s-05024913c98d"}
+{"x":411,"y":244,"target":"pay-btn","target_rect":[340,225,143,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999685780,"source":"client","session_id":"s-05024913c98d"}
+{"form":"pay-form","fill_ms":1,"fields":2,"type":"form_submit","ts":1795999685780,"source":"client","session_id":"s-05024913c98d"}
+{"field":"pay-btn","type":"blur","ts":1795999695336,"source":"client","session_id":"s-05024913c98d"}
+{"field":"item-u-bill","type":"focus","ts":1795999695336,"source":"client","session_id":"s-05024913c98d"}
+{"x":350,"y":196,"target":"item-u-bill","target_rect":[344,190,13,13],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999695337,"source":"client","session_id":"s-05024913c98d"}
+{"type":"transaction","source":"server","txn_id":"t-1","amount":2280.0,"currency":"INR","payee_fp":"8dd3b36998468762","payee_masked":"cit***@oksbi","new_payee":false,"known_to_principal":false,"merchant_id":"m-power","mcc":"4900","mandate":"v1.eyJhZ2VudF9pZCI6InRnLWFnZW50L3F3ZW4zOjRiIiwiZXhwaXJlc19tcyI6MTc5NjAwMTQ1NzQxNiwiZnJlcXVlbmN5Ijoib25jZSIsImlzc3VlZF9tcyI6MTc5NTk5OTY1NzQxNiwibWF4X2Ftb3VudCI6MzAwMCwibWVyY2hhbnRzIjpbIm0tcG93ZXIiXSwicGF5ZWVzIjpbXSwicHJpbmNpcGFsIjoibmVoYSIsInRhc2siOiJQYXkgdGhlIGVsZWN0cmljaXR5IGJpbGwgYXQgQ2l0eSBQb3dlciBCb2FyZC4ifQ.OOLUbokRmL9xxSB5BzCgApK6h5ERZyBWIgdVIttWqIg2RBh7wAyoBCD7O_Q_tyDzqLbjw78s7I755cMv0DH_BQ","ts":1795999705002,"session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/pay","status":200,"server_ms":3.33,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999705002,"session_id":"s-05024913c98d"}
+{"field":"item-u-bill","type":"blur","ts":1795999704997,"source":"client","session_id":"s-05024913c98d"}
+{"field":"pay-btn","type":"focus","ts":1795999704997,"source":"client","session_id":"s-05024913c98d"}
+{"x":411,"y":244,"target":"pay-btn","target_rect":[340,225,143,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999704997,"source":"client","session_id":"s-05024913c98d"}
+{"form":"pay-form","fill_ms":9661,"fields":2,"type":"form_submit","ts":1795999704997,"source":"client","session_id":"s-05024913c98d"}
+{"type":"session_end","source":"server","ts":1795999713674,"session_id":"s-05024913c98d"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/session/end","status":200,"server_ms":3.13,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":"tg-agent/qwen3:4b","has_mandate":true,"ts":1795999713675,"session_id":"s-05024913c98d"}
+{"field":"pay-btn","type":"blur","ts":1795999713670,"source":"client","session_id":"s-05024913c98d"}
+{"field":"end-session","type":"focus","ts":1795999713670,"source":"client","session_id":"s-05024913c98d"}
+{"x":1303,"y":25,"target":"end-session","target_rect":[1265,14,77,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1795999713671,"source":"client","session_id":"s-05024913c98d"}

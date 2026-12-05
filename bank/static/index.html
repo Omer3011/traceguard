@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus Bank (TraceGuard demo)</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Nimbus Bank</span>
+    <span class="demo-tag">Demo bank · synthetic data</span>
+    <nav id="nav" hidden>
+      <a href="#/home" data-tg="nav-home">Home</a>
+      <a href="#/payees" data-tg="nav-payees">Payees</a>
+      <a href="#/transfer" data-tg="nav-transfer">Transfer</a>
+      <a href="#/shop" data-tg="nav-shop">Shop</a>
+      <a href="#/inbox" data-tg="nav-inbox">Inbox</a>
+      <button id="end-session" data-tg="end-session" class="link">End session</button>
+    </nav>
+  </header>
+  <div id="task-banner" hidden></div>
+  <main id="view"></main>
+  <script src="/static/sdk.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

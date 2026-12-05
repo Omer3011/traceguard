@@ -1,0 +1,20 @@
+# Full local stack: the mock bank records sessions into ./data, the scorer reads and scores them live.
+#   docker compose up --build
+#   bank:      http://localhost:8000   (log in as asha / demo-asha-123)
+#   dashboard: http://localhost:8001
+services:
+  bank:
+    build: .
+    command: uvicorn bank.app:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data"]
+    user: "0"
+
+  scorer:
+    build: .
+    command: uvicorn scorer.api:app --host 0.0.0.0 --port 8001
+    environment:
+      TG_DATA_DIR: /app/data/sessions
+    ports: ["8001:8001"]
+    volumes: ["./data:/app/data"]
+    depends_on: [bank]

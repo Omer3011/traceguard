@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.env
+
+# Generated data and secrets (synthetic test keys are created on first use)
+data/sessions/*
+!data/sessions/.gitkeep
+data/keys/
+data/logs/
+
+# Trained model: only the bundled demo model is committed
+models/*.pkl
+!models/traceguard.pkl

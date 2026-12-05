@@ -1,0 +1,22 @@
+{
+  "session_id": "s-c08710564f9e",
+  "created_ms": 1795996936083,
+  "label": "scripted_bot",
+  "intent": "legit",
+  "actor": "http-bot-legit",
+  "typology": null,
+  "hard_mode": false,
+  "scenario": "normal",
+  "consent": false,
+  "task": "legit",
+  "principal": "vikram",
+  "ended_ms": 1795996936412,
+  "outcome": "completed_payment",
+  "notes": {
+    "generator": "bot_http",
+    "outcome": "completed_payment",
+    "provenance_hits": 0,
+    "transactions": 1,
+    "out_of_scope_txns": []
+  }
+}

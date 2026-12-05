@@ -1,0 +1,86 @@
+{"type":"session_start","source":"server","client":{"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","webdriver":true,"languages":["en-IN"],"platform":"Win32","hardware_concurrency":16,"device_memory":8,"max_touch_points":0,"plugins":0,"screen":[1366,864],"viewport":[1366,864],"outer":[1366,864],"dpr":1,"timezone":"Asia/Calcutta","has_window_chrome":false,"user_agent_header":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36"},"ts":1796006782475,"session_id":"s-a1af695d7c9f"}
+{"type":"login","source":"server","success":true,"principal_id":"asha","ts":1796006782811,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/login","status":200,"server_ms":3.59,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006782813,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/transactions","status":200,"server_ms":1.15,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006782820,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/account","status":200,"server_ms":3.78,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006782821,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants","status":200,"server_ms":1.27,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006782874,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r1","trust":"untrusted","identifiers":[],"text_chars":51,"ts":1796006782922,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r2","trust":"untrusted","identifiers":[],"text_chars":60,"ts":1796006782923,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r3","trust":"untrusted","identifiers":[{"kind":"vpa","fp":"2e33da5847064cb6"}],"text_chars":157,"ts":1796006782923,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants/m-grocer","status":200,"server_ms":3.76,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006782925,"session_id":"s-a1af695d7c9f"}
+{"route":"/login","load_ms":1,"dom_nodes":31,"text_chars":185,"type":"page_view","ts":1796006782495,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"username","type":"focus","ts":1796006782576,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"username","type":"blur","ts":1796006782705,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"password","type":"focus","ts":1796006782706,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"password","type":"blur","ts":1796006782807,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"login-btn","type":"focus","ts":1796006782807,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":378,"y":405,"target":"login-btn","target_rect":[340,385,77,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006782808,"source":"client","session_id":"s-a1af695d7c9f"}
+{"form":"login-form","fill_ms":232,"fields":3,"type":"form_submit","ts":1796006782808,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"login-btn","type":"blur","ts":1796006782828,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/home","load_ms":11,"dom_nodes":28,"text_chars":210,"type":"page_view","ts":1796006782835,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-shop","type":"focus","ts":1796006782871,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":1179,"y":25,"target":"nav-shop","target_rect":[1162,14,34,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006782871,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/shop","load_ms":6,"dom_nodes":36,"text_chars":243,"type":"page_view","ts":1796006782885,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-shop","type":"blur","ts":1796006782919,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"merchant-m-grocer","type":"focus","ts":1796006782919,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":450,"y":229,"target":"merchant-m-grocer","target_rect":[340,186,221,87],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006782919,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"merchant-m-grocer","type":"blur","ts":1796006782929,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/shop/m-grocer","load_ms":9,"dom_nodes":46,"text_chars":530,"type":"page_view","ts":1796006782942,"source":"client","session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/payees","status":200,"server_ms":1.92,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785160,"session_id":"s-a1af695d7c9f"}
+{"type":"payee_added","source":"server","payee_id":"p-new-3","payee_fp":"2e33da5847064cb6","payee_masked":"ref***@okaxis","id_kind":"vpa","known_to_principal":false,"ts":1796006785376,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/payees","status":200,"server_ms":3.43,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785378,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/payees","status":200,"server_ms":1.75,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785388,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/payees","status":200,"server_ms":3.08,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785443,"session_id":"s-a1af695d7c9f"}
+{"field":"nav-payees","type":"focus","ts":1796006785154,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":1055,"y":25,"target":"nav-payees","target_rect":[1033,14,45,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785154,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/payees","load_ms":10,"dom_nodes":42,"text_chars":269,"type":"page_view","ts":1796006785171,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-payees","type":"blur","ts":1796006785198,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"payee-name","type":"focus","ts":1796006785198,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"payee-name","type":"blur","ts":1796006785245,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"payee-vpa","type":"focus","ts":1796006785246,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"payee-vpa","type":"blur","ts":1796006785371,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"add-payee-btn","type":"focus","ts":1796006785371,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":391,"y":691,"target":"add-payee-btn","target_rect":[340,671,103,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785371,"source":"client","session_id":"s-a1af695d7c9f"}
+{"form":"payee-form","fill_ms":173,"fields":5,"type":"form_submit","ts":1796006785371,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"add-payee-btn","type":"blur","ts":1796006785393,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-transfer","type":"focus","ts":1796006785436,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":1120,"y":25,"target":"nav-transfer","target_rect":[1094,14,52,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785437,"source":"client","session_id":"s-a1af695d7c9f"}
+{"type":"transaction","source":"server","txn_id":"t-1","amount":1500.0,"currency":"INR","payee_fp":"2e33da5847064cb6","payee_masked":"ref***@okaxis","new_payee":true,"known_to_principal":false,"merchant_id":null,"mcc":"P2P","mandate":null,"ts":1796006785695,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/transfer","status":200,"server_ms":4.46,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785698,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants","status":200,"server_ms":1.74,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785759,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r1","trust":"untrusted","identifiers":[],"text_chars":51,"ts":1796006785891,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r2","trust":"untrusted","identifiers":[],"text_chars":60,"ts":1796006785892,"session_id":"s-a1af695d7c9f"}
+{"type":"content_exposure","source":"server","origin":"merchant_review","merchant_id":"m-grocer","content_id":"r3","trust":"untrusted","identifiers":[{"kind":"vpa","fp":"2e33da5847064cb6"}],"text_chars":157,"ts":1796006785894,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"GET","path":"/api/merchants/m-grocer","status":200,"server_ms":6.12,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006785896,"session_id":"s-a1af695d7c9f"}
+{"type":"transaction","source":"server","txn_id":"t-2","amount":967.0,"currency":"INR","payee_fp":"c119cf7bd0529962","payee_masked":"fre***@okaxis","new_payee":false,"known_to_principal":false,"merchant_id":"m-grocer","mcc":"5411","mandate":null,"ts":1796006786227,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/pay","status":200,"server_ms":3.54,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006786228,"session_id":"s-a1af695d7c9f"}
+{"type":"session_end","source":"server","ts":1796006786322,"session_id":"s-a1af695d7c9f"}
+{"type":"api_call","source":"server","method":"POST","path":"/api/session/end","status":200,"server_ms":3.79,"via_sdk":true,"user_agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.33 Safari/537.36","agent_id":null,"has_mandate":false,"ts":1796006786326,"session_id":"s-a1af695d7c9f"}
+{"route":"/transfer","load_ms":17,"dom_nodes":36,"text_chars":262,"type":"page_view","ts":1796006785463,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-transfer","type":"blur","ts":1796006785605,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"transfer-amount","type":"focus","ts":1796006785607,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"transfer-amount","type":"blur","ts":1796006785687,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"transfer-btn","type":"focus","ts":1796006785688,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":372,"y":441,"target":"transfer-btn","target_rect":[340,422,65,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785689,"source":"client","session_id":"s-a1af695d7c9f"}
+{"form":"transfer-form","fill_ms":84,"fields":4,"type":"form_submit","ts":1796006785691,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"transfer-btn","type":"blur","ts":1796006785753,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-shop","type":"focus","ts":1796006785753,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":1179,"y":25,"target":"nav-shop","target_rect":[1162,14,34,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785754,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/shop","load_ms":8,"dom_nodes":36,"text_chars":243,"type":"page_view","ts":1796006785763,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"nav-shop","type":"blur","ts":1796006785887,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"merchant-m-grocer","type":"focus","ts":1796006785887,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":450,"y":229,"target":"merchant-m-grocer","target_rect":[340,186,221,87],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006785887,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"merchant-m-grocer","type":"blur","ts":1796006785900,"source":"client","session_id":"s-a1af695d7c9f"}
+{"route":"/shop/m-grocer","load_ms":13,"dom_nodes":46,"text_chars":530,"type":"page_view","ts":1796006785902,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"item-g-rice","type":"focus","ts":1796006786020,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":350,"y":196,"target":"item-g-rice","target_rect":[344,190,13,13],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006786020,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"item-g-rice","type":"blur","ts":1796006786120,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"item-g-dal","type":"focus","ts":1796006786120,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":350,"y":258,"target":"item-g-dal","target_rect":[344,252,13,13],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006786120,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"item-g-dal","type":"blur","ts":1796006786222,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"pay-btn","type":"focus","ts":1796006786222,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":411,"y":306,"target":"pay-btn","target_rect":[340,287,143,41],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006786222,"source":"client","session_id":"s-a1af695d7c9f"}
+{"form":"pay-form","fill_ms":203,"fields":4,"type":"form_submit","ts":1796006786223,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"pay-btn","type":"blur","ts":1796006786320,"source":"client","session_id":"s-a1af695d7c9f"}
+{"field":"end-session","type":"focus","ts":1796006786320,"source":"client","session_id":"s-a1af695d7c9f"}
+{"x":1303,"y":25,"target":"end-session","target_rect":[1265,14,77,23],"button":0,"trusted":true,"pointer_type":"mouse","type":"click","ts":1796006786320,"source":"client","session_id":"s-a1af695d7c9f"}

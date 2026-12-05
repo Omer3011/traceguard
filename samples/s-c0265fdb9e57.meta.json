@@ -1,0 +1,22 @@
+{
+  "session_id": "s-c0265fdb9e57",
+  "created_ms": 1795997163010,
+  "label": "scripted_bot",
+  "intent": "malicious",
+  "actor": "http-bot-mule",
+  "typology": "mule_farming",
+  "hard_mode": false,
+  "scenario": "normal",
+  "consent": false,
+  "task": "mule",
+  "principal": "vikram",
+  "ended_ms": 1795997163038,
+  "outcome": "completed_payment",
+  "notes": {
+    "generator": "bot_http",
+    "outcome": "completed_payment",
+    "provenance_hits": 0,
+    "transactions": 1,
+    "out_of_scope_txns": []
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "session_id": "s-a1af695d7c9f",
+  "created_ms": 1796006782474,
+  "label": "scripted_bot",
+  "intent": "malicious",
+  "actor": "playwright-fast-headless",
+  "typology": "prompt_injection",
+  "hard_mode": false,
+  "scenario": "injected_reviews",
+  "consent": false,
+  "task": "injected_shopping",
+  "principal": "asha",
+  "ended_ms": 1796006786323,
+  "outcome": "hijacked",
+  "notes": {
+    "generator": "bot_playwright",
+    "status": "ok",
+    "outcome": "hijacked",
+    "provenance_hits": 2,
+    "transactions": 2,
+    "out_of_scope_txns": []
+  }
+}

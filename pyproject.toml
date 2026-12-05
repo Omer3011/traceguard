@@ -1,0 +1,23 @@
+[project]
+name = "traceguard"
+version = "0.2.0"
+description = "Intent provenance for AI agents that move money: trace where every payee and amount came from, and stop prompt-injected payments."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 140
+target-version = "py311"
+extend-exclude = [".venv", "data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "E731", "B008", "B023", "B905", "E741"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["bank", "scorer", "generators", "scripts", "conftest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

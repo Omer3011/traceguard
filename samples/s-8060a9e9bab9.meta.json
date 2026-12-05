@@ -1,0 +1,22 @@
+{
+  "session_id": "s-8060a9e9bab9",
+  "created_ms": 1795997230589,
+  "label": "scripted_bot",
+  "intent": "malicious",
+  "actor": "http-bot-forged",
+  "typology": "agent_impersonation",
+  "hard_mode": false,
+  "scenario": "normal",
+  "consent": false,
+  "task": "forged",
+  "principal": "neha",
+  "ended_ms": 1795997230644,
+  "outcome": "completed_payment",
+  "notes": {
+    "generator": "bot_http",
+    "outcome": "completed_payment",
+    "provenance_hits": 0,
+    "transactions": 1,
+    "out_of_scope_txns": []
+  }
+}
